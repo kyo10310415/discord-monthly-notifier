@@ -42,8 +42,8 @@ export class GoogleSheetsService {
         const discordId = row[6] || '';     // G列
         const webhookUrl = row[7] || '';    // H列
         
-        // 条件チェック: アクティブ && 永久会員以外
-        if (status === 'アクティブ' && plan !== '永久会員') {
+        // アクティブな生徒のうち、永久会員とエントリープランを除外する
+        if (status === 'アクティブ' && plan !== '永久会員' && plan !== 'エントリープラン') {
           students.push({
             name,
             plan,
